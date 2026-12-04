@@ -1,0 +1,21 @@
+#My solution to the problem: https://leetcode.com/problems/running-sum-of-1d-array/
+
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        output = []
+        total = 0
+        for num in nums:
+            total += num          
+            output.append(total)
+        return output
+
+#better solution using list comprehension and enumerate:
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        for i in range(1, len(nums)):
+            nums[i] += nums[i - 1]     # each slot becomes itself + the total before it
+        return nums
+
+"""
+Extra space drops to O(1), because no new list is built.
+"""
