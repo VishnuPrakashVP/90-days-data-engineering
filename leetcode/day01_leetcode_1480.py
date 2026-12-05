@@ -1,5 +1,5 @@
 #My solution to the problem: https://leetcode.com/problems/running-sum-of-1d-array/
-
+# Approach 1: running total in a new list. Time O(n), space O(n).
 class Solution:
     def runningSum(self, nums: list[int]) -> list[int]:
         output = []
