@@ -1,4 +1,5 @@
-#is_safe(temp) returns True if temp is 5 or less, otherwise False
+# is_safe(temp) returns True if temp is 5 or less, otherwise False
+
 
 def is_safe(temp, limit=5):
     """
@@ -11,17 +12,14 @@ def is_safe(temp, limit=5):
     returns:
     Boolean value True if temp is equal to or less than limit, otherwise False.
     """
-    
+
     return temp <= limit
 
-print(is_safe(34))
-print(is_safe(4, -18))
-print(is_safe(5)) #Edge case
 
+# average(nums) returns the average of a list
 
-#average(nums) returns the average of a list
+sample_numbers = [7, 3, 4, 2, 45, 4565, 123452345, 12343454541234, 1234, 134124324, 12321434, 214234]
 
-sample_numbers = [7,3,4,2,45,4565,123452345,12343454541234,1234,134124324,12321434,214234]
 
 def average(nums):
     """
@@ -30,7 +28,7 @@ def average(nums):
     params:
     nums -- list of float values
 
-    returns: 
+    returns:
     float value average of the given numbers in the list.
     """
 
@@ -38,37 +36,30 @@ def average(nums):
         return 0.0
     return sum(nums) / len(nums)
 
-print(average(sample_numbers))
-print(average([])) #edge case
 
+# count_fails(temps) returns how many temperatures are above 5
 
-#count_fails(temps) returns how many temperatures are above 5
-
-temperature_list = [34,12,4,3,123,4,5,4,565,65,34,234,54,565,3]
+temperature_list = [34, 12, 4, 3, 123, 4, 5, 4, 565, 65, 34, 234, 54, 565, 3]
 edge_case_list_1 = [5]
 
 
 def count_fails(temps, limit=5):
     """Return how many temperatures are above the safe limit."""
 
-    return sum( not is_safe(t, limit) for t in temps)
-
-print(count_fails(temperature_list))
-print(count_fails(edge_case_list_1))
+    return sum(not is_safe(t, limit) for t in temps)
 
 
-#c_to_f(c) returns Fahrenheit, using c * 9/5 + 32
+# c_to_f(c) returns Fahrenheit, using c * 9/5 + 32
+
 
 def c_to_f(c):
     """Convert Celsius to Fahrenheit."""
 
-    return c*9/5+32
+    return c * 9 / 5 + 32
 
-print(c_to_f(0)) 
-print(c_to_f(100))    
-print(c_to_f(-40))
 
-#summary(temps) returns a tuple: (lowest, highest, average). Use your average function inside it.
+# summary(temps) returns a tuple: (lowest, highest, average). Use your average function inside it.
+
 
 def summary(temps):
     """Return a tuple of (lowest, highest, average) temperatures."""
@@ -77,19 +68,30 @@ def summary(temps):
         return (None, None, None)
     return (min(temps), max(temps), average(temps))
 
-print(summary(temperature_list))
-print(summary([])) #edge case
 
-
-#sort this list by temperature, hottest first, using sorted() with a lambda:
+# sort this list by temperature, hottest first, using sorted() with a lambda:
 
 readings = [("F1", 3.2), ("F2", 7.5), ("F3", 4.1), ("F4", 6.0)]
 
-def sort_fn(readings):
 
+def sort_fn(readings):
     """Sort a list of tuples by the second element (temperature) in descending order."""
 
-    return sorted(readings, key= lambda x: x[1], reverse=True)
+    return sorted(readings, key=lambda x: x[1], reverse=True)
 
-print(sort_fn(readings))
-print(sort_fn([])) #edge case
+
+if __name__ == "__main__":
+    print(is_safe(34))
+    print(is_safe(4, -18))
+    print(is_safe(5))  # Edge case
+    print(average(sample_numbers))
+    print(average([]))  # edge case
+    print(count_fails(temperature_list))
+    print(count_fails(edge_case_list_1))
+    print(c_to_f(0))
+    print(c_to_f(100))
+    print(c_to_f(-40))
+    print(summary(temperature_list))
+    print(summary([]))  # edge case
+    print(sort_fn(readings))
+    print(sort_fn([]))  # edge case
