@@ -9,8 +9,8 @@ class Solution:
             output.append(total)
         return output
 
-#better solution using list comprehension and enumerate:
-class Solution:
+# Approach 2: in-place prefix sum. Time O(n), extra space O(1). Overwrites the input list.
+class SolutionInPlace:
     def runningSum(self, nums: list[int]) -> list[int]:
         for i in range(1, len(nums)):
             nums[i] += nums[i - 1]     # each slot becomes itself + the total before it

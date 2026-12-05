@@ -1,3 +1,7 @@
+# Bonus: from day01_practice import average, then print the average temperature.
+from day01_practice import average
+
+
 fridges = [f"F{i}" for i in range(1, 21)]
 temps = [3.2, 7.5, 4.1, 6.0, 2.8, 5.0, 8.3, 4.4, 1.9, 5.1, 3.3, 9.0, 4.0, 2.2, 6.6, 3.9, 4.8, 5.5, 0.5, 4.9]
 
@@ -29,9 +33,6 @@ report = {fridge: check(temp) for fridge, temp in zip(fridges, temps)}
 
 failed = list(fridge for fridge, status in report.items() if status == "FAIL")
 
-
-# Bonus: from day01_practice import average, then print the average temperature.
-from day01_practice import average
 
 if __name__ == "__main__":
     print(check(40))
