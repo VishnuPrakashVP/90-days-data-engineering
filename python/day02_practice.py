@@ -31,7 +31,7 @@ report = {fridge: check(temp) for fridge, temp in zip(fridges, temps)}
 
 # failed: a list comprehension of just the fridge names that failed. Hint: put the if at the end.
 
-failed = list(fridge for fridge, status in report.items() if status == "FAIL")
+failed = [fridge for fridge, status in report.items() if status == "FAIL"]
 
 
 if __name__ == "__main__":
