@@ -1,3 +1,5 @@
+from day03_practice import read_readings
+
 """
 
 Day 4 Practice: Fridge Class
@@ -79,8 +81,23 @@ f.add_reading(3.2)
 f.add_reading(6.1)
 f.add_reading(4.0)
 f.add_reading(7.5)
-print(f.fridge_id)        
-print(f.readings)         
-print(f.failure_rate())   
 
-        
+
+fridges = {}
+
+for fridge_id, temp in read_readings("./readings.txt"):
+    if fridge_id not in fridges:
+        fridges[fridge_id] = Fridge(fridge_id)
+    fridges[fridge_id].add_reading(temp)
+
+
+
+if __name__ == "__main__":
+    print(f.fridge_id)        
+    print(f.readings)         
+    print(f.failure_rate()) 
+
+    for fridge_id, fridge in fridges.items():
+        print(f"{fridge_id}: {fridge.failure_rate():.1f}%")
+
+    
