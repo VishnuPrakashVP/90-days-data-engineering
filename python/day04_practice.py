@@ -1,5 +1,3 @@
-from day03_practice import read_readings
-
 """
 
 Day 4 Practice: Fridge Class
@@ -60,8 +58,10 @@ dict that maps fridge_id -> Fridge object, then print each fridge's failure rate
 
 """
 
-class Fridge:
+from day03_practice import read_readings
 
+
+class Fridge:
     def __init__(self, fridge_id):
         self.fridge_id = fridge_id
         self.readings = []
@@ -72,32 +72,28 @@ class Fridge:
     def failure_rate(self):
         if not self.readings:
             return 0.0
-        
+
         fails = sum(1 for t in self.readings if t > 5)
-        return fails/len(self.readings) * 100
-
-f = Fridge("F1")
-f.add_reading(3.2)
-f.add_reading(6.1)
-f.add_reading(4.0)
-f.add_reading(7.5)
-
-
-fridges = {}
-
-for fridge_id, temp in read_readings("./readings.txt"):
-    if fridge_id not in fridges:
-        fridges[fridge_id] = Fridge(fridge_id)
-    fridges[fridge_id].add_reading(temp)
-
+        return fails / len(self.readings) * 100
 
 
 if __name__ == "__main__":
-    print(f.fridge_id)        
-    print(f.readings)         
-    print(f.failure_rate()) 
+    f = Fridge("F1")
+    f.add_reading(3.2)
+    f.add_reading(6.1)
+    f.add_reading(4.0)
+    f.add_reading(7.5)
+
+    print(f.fridge_id)
+    print(f.readings)
+    print(f.failure_rate())
+
+    fridges = {}
+
+    for fridge_id, temp in read_readings("./readings.txt"):
+        if fridge_id not in fridges:
+            fridges[fridge_id] = Fridge(fridge_id)
+        fridges[fridge_id].add_reading(temp)
 
     for fridge_id, fridge in fridges.items():
         print(f"{fridge_id}: {fridge.failure_rate():.1f}%")
-
-    
