@@ -1,0 +1,4 @@
+name,amount,category
+Broken,abc,food
+Neg,-5,food
+NoCat,3.0,
